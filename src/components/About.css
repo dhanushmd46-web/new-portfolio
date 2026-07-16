@@ -1,0 +1,42 @@
+.about { position: relative; }
+.about__header { margin-bottom: 4rem; }
+
+.about__grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.about__paragraph { color: var(--text-muted); line-height: 1.9; margin-bottom: 1.25rem; font-size: 1rem; }
+.about__paragraph strong { color: var(--beige-300); font-weight: 600; }
+
+.about__info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.about__info-item { display: flex; flex-direction: column; gap: 0.25rem; }
+.about__info-label { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--grey-400); }
+.about__info-value { font-size: 0.88rem; font-weight: 500; color: var(--text-secondary); text-decoration: none; transition: color var(--transition-fast); }
+a.about__info-value:hover { color: var(--accent-primary); }
+.about__info-value--available { color: #4ade80; display: flex; align-items: center; gap: 0.4rem; }
+.about__info-value--available::before { content: ''; width: 7px; height: 7px; background: #4ade80; border-radius: 50%; animation: pulse 2s ease-in-out infinite; box-shadow: 0 0 8px #4ade80; display: inline-block; }
+
+.about__actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.5rem; }
+
+.about__cards { display: flex; flex-direction: column; gap: 1rem; }
+.about--visible .about__card { animation: fadeInUp 0.6s ease forwards; opacity: 0; }
+.about__card { display: flex; align-items: flex-start; gap: 1rem; padding: 1.25rem 1.5rem; opacity: 0; }
+.about__card-icon { font-size: 1.8rem; flex-shrink: 0; width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; background: rgba(200,172,128,0.08); border-radius: var(--radius-md); border: 1px solid var(--border-subtle); }
+.about__card-title { font-family: var(--font-body); font-size: 0.95rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.25rem; }
+.about__card-desc { font-size: 0.83rem; color: var(--text-muted); line-height: 1.5; }
+
+@media (max-width: 900px) { .about__grid { grid-template-columns: 1fr; gap: 3rem; } }
+@media (max-width: 480px) { .about__info-grid { grid-template-columns: 1fr; } }
